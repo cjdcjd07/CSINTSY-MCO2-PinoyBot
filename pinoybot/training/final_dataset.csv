@@ -471,7 +471,7 @@ sentence_id,word_id,word,Group 1,Group 2,Group 3
 18,469,na,FIL,FIL,FIL
 18,470,nakaalpas,FIL,FIL,FIL
 18,471,sina,FIL,FIL,FIL
-18,472,Filipino,OTH,OTH,OTH
+18,472,Filipino,FIL,FIL,FIL
 18,473,veteran,ENG,ENG,ENG
 18,474,Carlo,OTH,OTH,OTH
 18,475,Biado,OTH,OTH,OTH
@@ -2172,17 +2172,17 @@ sentence_id,word_id,word,Group 1,Group 2,Group 3
 94,2170,kontra-droga,FIL,FIL,FIL
 94,2171,ng,FIL,FIL,FIL
 94,2172,ahensya,FIL,FIL,FIL
-94,2173,.,OTH,FIL,OTH
+94,2173,.,OTH,OTH,OTH
 95,2174,Ayaw,FIL,FIL,FIL
 95,2175,na,FIL,FIL,FIL
 95,2176,ayaw,FIL,FIL,FIL
 95,2177,palang,FIL,FIL,FIL
 95,2178,masabihan,FIL,FIL,FIL
 95,2179,ng,FIL,FIL,FIL
-95,2180,worthless,FIL,ENG,ENG
+95,2180,worthless,ENG,ENG,ENG
 95,2181,ang,FIL,FIL,FIL
 95,2182,mga,FIL,FIL,FIL
-95,2183,basher-fans,ENG,OTH,OTH
+95,2183,basher-fans,ENG,ENG,ENG
 95,2184,nina,FIL,FIL,FIL
 95,2185,Daniel,OTH,OTH,OTH
 95,2186,at,FIL,FIL,FIL
@@ -2195,8 +2195,8 @@ sentence_id,word_id,word,Group 1,Group 2,Group 3
 96,2193,ng,FIL,FIL,FIL
 96,2194,dagdag,FIL,FIL,FIL
 96,2195,na,FIL,FIL,FIL
-96,2196,fiberized,ENG,ENG,FIL
-96,2197,lines,ENG,ENG,FIL
+96,2196,fiberized,ENG,ENG,ENG
+96,2197,lines,ENG,ENG,ENG
 96,2198,sa,FIL,FIL,FIL
 96,2199,Metro,ENG,ENG,ENG
 96,2200,Manila,OTH,OTH,OTH
@@ -2208,7 +2208,7 @@ sentence_id,word_id,word,Group 1,Group 2,Group 3
 96,2206,Batangas,OTH,OTH,OTH
 96,2207,",",OTH,OTH,OTH
 96,2208,Cebu,OTH,OTH,OTH
-96,2209,at,FIL,FIL,OTH
+96,2209,at,FIL,FIL,FIL
 96,2210,Davao,OTH,OTH,OTH
 96,2211,del,OTH,OTH,OTH
 96,2212,Sur,OTH,OTH,OTH
@@ -2274,7 +2274,7 @@ sentence_id,word_id,word,Group 1,Group 2,Group 3
 98,2272,animnapu't,FIL,FIL,FIL
 98,2273,katao,FIL,FIL,FIL
 98,2274,sa,FIL,FIL,FIL
-98,2275,brangay,FIL,FIL,ENG
+98,2275,brangay,FIL,FIL,FIL
 98,2276,hall,ENG,ENG,ENG
 98,2277,ng,FIL,FIL,FIL
 98,2278,San,OTH,OTH,OTH
@@ -2286,7 +2286,7 @@ sentence_id,word_id,word,Group 1,Group 2,Group 3
 99,2284,muna,FIL,FIL,FIL
 99,2285,natin,FIL,FIL,FIL
 99,2286,ang,FIL,FIL,FIL
-99,2287,agenda,ENG,FIL,ENG
+99,2287,agenda,ENG,ENG,ENG
 99,2288,ng,FIL,FIL,FIL
 99,2289,Pangulo,FIL,FIL,FIL
 99,2290,at,FIL,FIL,FIL
@@ -2308,7 +2308,7 @@ sentence_id,word_id,word,Group 1,Group 2,Group 3
 100,2306,kung,FIL,FIL,FIL
 100,2307,ano,FIL,FIL,FIL
 100,2308,lang,FIL,FIL,FIL
-100,2309,inorder,FIL,OTH,FIL
+100,2309,inorder,FIL,FIL,FIL
 100,2310,niya,FIL,FIL,FIL
 100,2311,",",OTH,OTH,OTH
 100,2312,yun,FIL,FIL,FIL
@@ -2512,7 +2512,7 @@ sentence_id,word_id,word,Group 1,Group 2,Group 3
 107,2510,na,FIL,FIL,FIL
 107,2511,dalawang,FIL,FIL,FIL
 107,2512,palapag,FIL,FIL,FIL
-107,2513,.,OTH,OTH,
+107,2513,.,OTH,OTH,OTH
 108,2514,Members,ENG,ENG,ENG
 108,2515,of,ENG,ENG,ENG
 108,2516,Congress,ENG,ENG,ENG
@@ -2545,7 +2545,7 @@ sentence_id,word_id,word,Group 1,Group 2,Group 3
 109,2543,isulat,FIL,FIL,FIL
 109,2544,na,FIL,FIL,FIL
 109,2545,hanggang,FIL,FIL,FIL
-109,2546,July,ENG,ENG,OTH
+109,2546,July,OTH,OTH,OTH
 109,2547,one,ENG,ENG,ENG
 109,2548,na,FIL,FIL,FIL
 109,2549,lang,FIL,FIL,FIL
@@ -2560,7 +2560,7 @@ sentence_id,word_id,word,Group 1,Group 2,Group 3
 109,2558,Probinsyano,FIL,FIL,FIL
 109,2559,at,FIL,FIL,FIL
 109,2560,sa,FIL,FIL,FIL
-109,2561,July,ENG,ENG,OTH
+109,2561,July,OTH,OTH,OTH
 109,2562,three,ENG,ENG,ENG
 109,2563,na,FIL,FIL,FIL
 109,2564,ang,FIL,FIL,FIL
@@ -2748,7 +2748,7 @@ sentence_id,word_id,word,Group 1,Group 2,Group 3
 116,2746,nasa,FIL,FIL,FIL
 116,2747,middle,ENG,ENG,ENG
 116,2748,ng,FIL,FIL,FIL
-116,2749,pandemic,FIL,ENG,ENG
+116,2749,pandemic,ENG,ENG,ENG
 116,2750,",",OTH,OTH,OTH
 116,2751,napakahalagang,FIL,FIL,FIL
 116,2752,maayos,FIL,FIL,FIL
@@ -2822,7 +2822,7 @@ sentence_id,word_id,word,Group 1,Group 2,Group 3
 121,2820,Hindi,FIL,FIL,FIL
 121,2821,ito,FIL,FIL,FIL
 121,2822,panunumbat,FIL,FIL,FIL
-121,2823,ha,FIL,OTH,FIL
+121,2823,ha,FIL,FIL,FIL
 121,2824,",",OTH,OTH,OTH
 121,2825,I,ENG,ENG,ENG
 121,2826,would,ENG,ENG,ENG
@@ -2854,11 +2854,11 @@ sentence_id,word_id,word,Group 1,Group 2,Group 3
 122,2852,sa,FIL,FIL,FIL
 122,2853,Maynila,OTH,OTH,OTH
 122,2854,sa,FIL,FIL,FIL
-122,2855,November,ENG,ENG,OTH
+122,2855,November,OTH,OTH,OTH
 122,2856,thirty,ENG,ENG,ENG
 122,2857,at,FIL,FIL,FIL
 122,2858,sa,FIL,FIL,FIL
-122,2859,December,ENG,ENG,OTH
+122,2859,December,OTH,OTH,OTH
 122,2860,one,ENG,ENG,ENG
 122,2861,para,FIL,FIL,FIL
 122,2862,bigyang-daan,FIL,FIL,FIL
@@ -2909,7 +2909,7 @@ sentence_id,word_id,word,Group 1,Group 2,Group 3
 124,2907,ang,FIL,FIL,FIL
 124,2908,land-based,ENG,ENG,ENG
 124,2909,overseas,ENG,ENG,ENG
-124,2910,Filipinos,OTH,ENG,OTH
+124,2910,Filipinos,ENG,ENG,ENG
 124,2911,.,OTH,OTH,OTH
 125,2912,Same,ENG,ENG,ENG
 125,2913,goes,ENG,ENG,ENG
@@ -2934,7 +2934,7 @@ sentence_id,word_id,word,Group 1,Group 2,Group 3
 125,2932,taong,FIL,FIL,FIL
 125,2933,gulang,FIL,FIL,FIL
 125,2934,na,FIL,FIL,FIL
-125,2935,anak,ENG,FIL,FIL
+125,2935,anak,FIL,FIL,FIL
 125,2936,.,OTH,OTH,OTH
 126,2937,We're,ENG,ENG,ENG
 126,2938,just,ENG,ENG,ENG
@@ -3078,7 +3078,7 @@ sentence_id,word_id,word,Group 1,Group 2,Group 3
 132,3076,ng,FIL,FIL,FIL
 132,3077,hapon,FIL,FIL,FIL
 132,3078,.,OTH,OTH,OTH
-133,3079,May,FIL,OTH,FIL
+133,3079,May,FIL,FIL,FIL
 133,3080,nababanggit,FIL,FIL,FIL
 133,3081,pang,FIL,FIL,FIL
 133,3082,stepdad,ENG,ENG,ENG
@@ -3212,7 +3212,7 @@ sentence_id,word_id,word,Group 1,Group 2,Group 3
 139,3210,niya,FIL,FIL,FIL
 139,3211,sa,FIL,FIL,FIL
 139,3212,kanyang,FIL,FIL,FIL
-139,3213,character,ENG,FIL,ENG
+139,3213,character,ENG,ENG,ENG
 139,3214,na,FIL,FIL,FIL
 139,3215,batak,FIL,FIL,FIL
 139,3216,ang,FIL,FIL,FIL
@@ -3260,7 +3260,7 @@ sentence_id,word_id,word,Group 1,Group 2,Group 3
 141,3258,seventy,ENG,ENG,ENG
 141,3259,eight,ENG,ENG,ENG
 141,3260,bilyon,FIL,FIL,FIL
-141,3261,pesos,OTH,OTH,FIL
+141,3261,pesos,ENG,ENG,ENG
 141,3262,na,FIL,FIL,FIL
 141,3263,ang,FIL,FIL,FIL
 141,3264,kabuuang,FIL,FIL,FIL
@@ -3402,7 +3402,7 @@ sentence_id,word_id,word,Group 1,Group 2,Group 3
 148,3400,ng,FIL,FIL,FIL
 148,3401,Irag,OTH,OTH,OTH
 148,3402,na,FIL,FIL,FIL
-148,3403,Shiite,ENG,OTH,OTH
+148,3403,Shiite,OTH,OTH,OTH
 148,3404,militias,ENG,ENG,ENG
 148,3405,ang,FIL,FIL,FIL
 148,3406,nasa,FIL,FIL,FIL
@@ -3411,7 +3411,7 @@ sentence_id,word_id,word,Group 1,Group 2,Group 3
 148,3409,pagdukot,FIL,FIL,FIL
 148,3410,",",OTH,OTH,OTH
 148,3411,habang,FIL,FIL,FIL
-148,3412,Islamist,ENG,OTH,OTH
+148,3412,Islamist,OTH,OTH,OTH
 148,3413,militants,ENG,ENG,ENG
 148,3414,na,FIL,FIL,FIL
 148,3415,konektado,FIL,FIL,FIL
@@ -3433,7 +3433,7 @@ sentence_id,word_id,word,Group 1,Group 2,Group 3
 149,3431,Dagdag,FIL,FIL,FIL
 149,3432,pa,FIL,FIL,FIL
 149,3433,niya,FIL,FIL,FIL
-149,3434,",",FIL,OTH,OTH
+149,3434,",",OTH,OTH,OTH
 149,3435,Bihira,FIL,FIL,FIL
 149,3436,nalang,FIL,FIL,FIL
 149,3437,magcheck,FIL,FIL,FIL
@@ -3683,7 +3683,7 @@ sentence_id,word_id,word,Group 1,Group 2,Group 3
 158,3681,sa,FIL,FIL,FIL
 158,3682,ating,FIL,FIL,FIL
 158,3683,mga,FIL,FIL,FIL
-158,3684,Filipino,OTH,OTH,FIL
+158,3684,Filipino,FIL,FIL,FIL
 158,3685,community,ENG,ENG,ENG
 158,3686,",",OTH,OTH,OTH
 158,3687,and,ENG,ENG,ENG
@@ -3744,7 +3744,7 @@ sentence_id,word_id,word,Group 1,Group 2,Group 3
 161,3742,anim,FIL,FIL,FIL
 161,3743,na,FIL,FIL,FIL
 161,3744,natatanging,FIL,FIL,FIL
-161,3745,Filipina,FIL,FIL,OTH
+161,3745,Filipina,FIL,FIL,FIL
 161,3746,na,FIL,FIL,FIL
 161,3747,itatayo,FIL,FIL,FIL
 161,3748,ang,FIL,FIL,FIL
@@ -3966,7 +3966,7 @@ sentence_id,word_id,word,Group 1,Group 2,Group 3
 171,3964,isang,FIL,FIL,FIL
 171,3965,overloaded,ENG,ENG,ENG
 171,3966,na,FIL,FIL,FIL
-171,3967,bus,ENG,FIL,ENG
+171,3967,bus,ENG,ENG,ENG
 171,3968,at,FIL,FIL,FIL
 171,3969,isa-isang,FIL,FIL,FIL
 171,3970,pinaglambitin,FIL,FIL,FIL
@@ -3974,7 +3974,7 @@ sentence_id,word_id,word,Group 1,Group 2,Group 3
 171,3972,kahoy,FIL,FIL,FIL
 171,3973,na,FIL,FIL,FIL
 171,3974,beam,ENG,ENG,ENG
-171,3975,.,OTH,FIL,OTH
+171,3975,.,OTH,OTH,OTH
 172,3976,Tawagin,FIL,FIL,FIL
 172,3977,na,FIL,FIL,FIL
 172,3978,lamang,FIL,FIL,FIL
@@ -4060,7 +4060,7 @@ sentence_id,word_id,word,Group 1,Group 2,Group 3
 175,4058,na,FIL,FIL,FIL
 175,4059,maabutan,FIL,FIL,FIL
 175,4060,ng,FIL,FIL,FIL
-175,4061,mister,ENG,FIL,ENG
+175,4061,mister,ENG,ENG,ENG
 175,4062,mo,FIL,FIL,FIL
 175,4063,sa,FIL,FIL,FIL
 175,4064,pag-uwi,FIL,FIL,FIL
@@ -4082,7 +4082,7 @@ sentence_id,word_id,word,Group 1,Group 2,Group 3
 177,4080,Ano,FIL,FIL,FIL
 177,4081,ba,FIL,FIL,FIL
 177,4082,iyang,FIL,FIL,FIL
-177,4083,mister,FIL,FIL,ENG
+177,4083,mister,ENG,ENG,ENG
 177,4084,mo,FIL,FIL,FIL
 177,4085,?,OTH,OTH,OTH
 178,4086,At,FIL,FIL,FIL
@@ -4091,7 +4091,7 @@ sentence_id,word_id,word,Group 1,Group 2,Group 3
 178,4089,nakikisali,FIL,FIL,FIL
 178,4090,",",OTH,OTH,OTH
 178,4091,nakikialam,FIL,FIL,FIL
-178,4092,",",FIL,OTH,OTH
+178,4092,",",OTH,OTH,OTH
 178,4093,opinionated,ENG,ENG,ENG
 178,4094,",",OTH,OTH,OTH
 178,4095,pero,FIL,FIL,FIL
@@ -4122,7 +4122,7 @@ sentence_id,word_id,word,Group 1,Group 2,Group 3
 179,4120,Victory,ENG,ENG,ENG
 179,4121,of,ENG,ENG,ENG
 179,4122,Mactan,OTH,OTH,OTH
-179,4123,.,FIL,OTH,OTH
+179,4123,.,OTH,OTH,OTH
 180,4124,Oo,FIL,FIL,FIL
 180,4125,",",OTH,OTH,OTH
 180,4126,in,ENG,ENG,ENG
