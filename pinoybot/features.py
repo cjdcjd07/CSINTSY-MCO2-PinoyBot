@@ -1,8 +1,6 @@
 import re
 
 def extract_features(token, prev_token=None):    
-    
-    
     lower = token.lower() 
     
     # Get the dict of features given the word and the previous.
