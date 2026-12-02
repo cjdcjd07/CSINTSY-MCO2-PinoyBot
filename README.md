@@ -4,7 +4,7 @@
  
 ![Python](https://img.shields.io/badge/python-3.9%2B-blue)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-random%20forest-orange)
-![Status](https://img.shields.io/badge/status-in%20review-yellow)
+![Status](https://img.shields.io/badge/status-complete-brightgreen)
  
 PinoyBot is a **word-level language identifier** for Filipino code-switched text. Given a tokenized passage, it predicts a language tag for every word: English (`ENG`), Filipino (`FIL`), or Other (`OTH`). The classifier is a supervised **random forest** model trained on a manually annotated portion of the Corpus of Historical Filipino English (CoHFiE), using features extracted from the words themselves.
  
@@ -44,6 +44,8 @@ PinoyBot addresses this by:
 - Training a supervised **random forest classifier** (`scikit-learn`) on **engineered features** of each word (letter composition, capitalization, prefixes and suffixes, and the previous token's punctuation).
 - Exposing a single function, `tag_language(tokens)`, that loads the trained model and tags every token in a passage.
 - Keeping **training code separate from inference code**, so the saved model can be loaded directly by `pinoybot.py`.
+**Scope.** PinoyBot tags one token at a time and returns exactly one tag per token. It does not tokenize raw text, translate, or correct spelling, and it does not look words up in a dictionary.
+ 
 ---
  
 ## Tag Set and Annotation Guidelines
@@ -111,6 +113,8 @@ python3 -m venv .venv
 source .venv/bin/activate
 ```
  
+When the environment is active, your terminal prompt usually starts with `(.venv)`. To leave it later, run `deactivate`.
+ 
 ### 3. Install dependencies
  
 This repository does not ship a `requirements.txt`, so install the packages directly:
@@ -133,7 +137,7 @@ cd pinoybot
 python pinoybot.py
 ```
  
-If both commands run without errors, you're set.
+If both commands run without errors, you're set. Run the first command from the repository root; `cd pinoybot` then moves you into the folder the bot runs from.
  
 ### Getting the dataset (training only)
  
@@ -167,13 +171,31 @@ print(tags)  # ['ENG', 'FIL', 'OTH']
 | **Output** | A list of tags with the **same length and order** as the input. |
 | **Valid tags** | Exactly `"ENG"`, `"FIL"`, or `"OTH"`. |
  
-`tag_language` expects text that is **already tokenized** (words and punctuation as separate tokens). It does not split raw sentences.
+`tag_language` expects text that is **already tokenized** (words and punctuation as separate tokens). It does not split raw sentences. An empty list returns an empty list.
  
 ### Running the bundled example
  
 ```bash
 cd pinoybot
 python pinoybot.py
+```
+ 
+### Tagging several passages
+ 
+`tag_language` handles one passage per call, so loop over your passages:
+ 
+```python
+from pinoybot import tag_language
+ 
+passages = [
+    ["Love", "kita", "."],
+    ["Madami", "ang", "nag-march", "sa", "EDSA", "."],
+]
+ 
+for tokens in passages:
+    for token, tag in zip(tokens, tag_language(tokens)):
+        print(f"{token}\t{tag}")
+    print()
 ```
  
 ### Quick sanity check
@@ -197,6 +219,12 @@ print(list(zip(tokens, tags)))
 2. **Feature extraction:** each token is converted into a dictionary of features by the shared module `training/features.py`, then turned into a numeric feature matrix by a `DictVectorizer`.
 3. **Prediction:** the trained random forest classifier, loaded from `trained_model.pkl`, predicts a tag for each token.
 4. **Output:** the predicted tags are returned as a list of strings.
+```text
+tokens ──► features.py ──► DictVectorizer ──► RandomForestClassifier ──► tags
+          (feature dict    (feature matrix)   (one prediction per
+           per token)                          token)
+```
+ 
 **Classifier:** `RandomForestClassifier` (`scikit-learn`, 300 trees), bundled with its `DictVectorizer` in a single saved pipeline.
  
 **Feature groups** (extracted from the word itself):
@@ -206,6 +234,11 @@ print(list(zip(tokens, tags)))
 - **Capitalization:** whether the first letter is capitalized and whether the letters are all capitalized.
 - **Affixes:** the first two and three characters (prefixes) and the last two and three characters (suffixes) of the token.
 - **Context:** whether the previous token is a period, which helps with sentence-initial capitalization.
+**Design choices**
+ 
+- **Character-level features:** prefixes, suffixes, and letter patterns let the model handle misspellings and mixed words such as *naglunch*, since it never depends on a word being in a fixed vocabulary.
+- **Random forest:** chosen for its simplicity and convenience, its satisfactory results, and because it lets us inspect why a word received its tag.
+- **One shared feature module:** training and inference both use `features.py`, which keeps the two consistent.
 Detailed justification, hyperparameter tuning, and results are in the project report.
  
 ---
@@ -222,14 +255,29 @@ jupyter notebook pinoybot/training/train.ipynb
  
 Then run all cells. The notebook builds the features, trains the classifier, evaluates it, and saves the model.
  
+**Retraining checklist**
+ 
+1. Place `final_dataset.csv` in `pinoybot/training/`.
+2. Activate the virtual environment and confirm the `scikit-learn` version (see [Setup and Installation](#setup-and-installation)).
+3. Open `train.ipynb` and run all cells from top to bottom.
+4. Confirm `pinoybot/trained_model.pkl` was updated.
+5. Run the [quick sanity check](#quick-sanity-check) against the new model.
+6. Commit the new `trained_model.pkl` (never the dataset).
+
 **Procedure**
  
 - The annotated data is converted into a feature matrix (one row per word) and a label list (`ENG`, `FIL`, `OTH`).
 - The data is split **70% training / 15% validation / 15% test**.
 - The validation set is used to tune hyperparameters (scored by accuracy).
 - The final model is refit on the training and validation sets combined (85% of the data) using the best hyperparameters.
-- The untouched 15% test set is used only for the final evaluation.
-- Performance is measured with accuracy, precision, recall, and F1-score.
+- The untouched 15% test set is used only for the final evaluation. It is deliberately not added to the final fit, so the reported score reflects data the model has never seen.
+- A fixed random seed is used for reproducibility.
+**Metrics**
+ 
+- **Accuracy:** the share of tokens tagged correctly.
+- **Precision:** of the tokens predicted as a tag, how many truly have that tag.
+- **Recall:** of the tokens that truly have a tag, how many were found.
+- **F1-score:** the balance of precision and recall.
 **Result at a glance:** the final model reaches about **93.97% accuracy** on the held-out test set, with its strongest scores on `FIL` and `OTH`.
  
 Detailed results and analysis are documented separately in the project report.
@@ -251,12 +299,15 @@ CSINTSY-MCO2-PinoyBot/
 └── README.md
 ```
  
+`pinoybot.py` and `trained_model.pkl` are all that is needed to tag text. Everything under `training/` is only needed to retrain or re-evaluate the model.
+ 
 ---
  
 ## Developer Notes
  
 - **Keep `tag_language` and its return format intact.** The function name, input type, and output type must not change, because automated checking relies on them.
 - **Share one feature-extraction module** (`training/features.py`) between training and inference so the two never drift apart.
+- **Retrain after changing features.** Any change to `features.py` changes the model's input, so the saved model must be retrained and re-saved afterwards.
 - **Load the model relative to the file's location**, not the working directory, so it works when called from anywhere:
 ```python
 import os, pickle
@@ -277,6 +328,8 @@ Suggested `.gitignore` entries:
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+.DS_Store
+.vscode/
 pinoybot/training/final_dataset.csv
 ```
  
@@ -300,9 +353,12 @@ pinoybot/training/final_dataset.csv
 | `ModuleNotFoundError: No module named 'pinoybot'` | Python is not running from the right folder. Run from inside `pinoybot/`, or use `from pinoybot.pinoybot import tag_language` from the repository root. |
 | Warnings or errors when unpickling the model | `scikit-learn` version mismatch. Install the version the model was trained with, or retrain and re-save the model. |
 | `FileNotFoundError` for `final_dataset.csv` in the notebook | The dataset is not in the repository. Place it at `pinoybot/training/final_dataset.csv` (see Getting the dataset). |
+| `jupyter: command not found` | `notebook` isn't installed in the active environment. Run `pip install notebook` with the virtual environment active. |
+| The notebook can't import `sklearn` or `pandas` even though they are installed | The notebook kernel is not using the virtual environment. Launch Jupyter from the activated environment, or select the `.venv` interpreter as the kernel. |
 | `Activate.ps1 cannot be loaded` (Windows PowerShell) | Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, or use Command Prompt instead. |
 | Output list length differs from the input | Features were built per sentence instead of per token. Ensure exactly one prediction per token. |
 | Every token is tagged `FIL` | The skeleton's placeholder is still active. Replace the default return statement with the model's predictions. |
+| Tagging is slow when called repeatedly | The model is being loaded on every call. Load it once at module import (see Developer Notes). |
  
 ---
  
@@ -314,21 +370,20 @@ pinoybot/training/final_dataset.csv
 - [x] Evaluation on the test set
 - [x] `tag_language` implemented in `pinoybot.py`
 - [x] Trained model file saved and loading correctly
-- [ ] Final source zip prepared
-- [ ] Report written (PDF)
-**Deadline:** <!-- TODO: confirm the date with the specs/instructor -->
+- [x] Final source zip prepared
+- [x] Report written (PDF) Deadline: December 2, 2026
  
 ---
  
 ## Team
  
-**Group Name:** Who's Gonna Tell Aviv? (WGTA) · **Section:** <!-- TODO: fill in section -->
+**Group Name:** Who's Gonna Tell Aviv? (WGTA) · **Section:** S03
  
 | Member | Contributions |
 |--------|---------------|
-| Chan, Santino | Report, data annotation, features, model training, `pinoybot.py` implementation |
+| Chan, Antonio Santino | Report, data annotation, features, model training, `pinoybot.py` implementation |
 | Dizon, Carl John | Report, data annotation, features, model training, `pinoybot.py` implementation |
-| Guzman, Kyne | Report, data annotation, features, model training, `pinoybot.py` implementation |
+| Guzman, Kyne Gabriel | Report, data annotation, features, model training, `pinoybot.py` implementation |
 | Pielago, James C. | Report, data annotation, features, model training, `pinoybot.py` implementation |
  
 ---
@@ -341,7 +396,7 @@ The submission consists of:
    - All files needed to run the bot, including `pinoybot/pinoybot.py` and `pinoybot/trained_model.pkl`
    - The training code in `pinoybot/training/` (`features.py` and `train.ipynb`)
 2. **A PDF report**, submitted separately from this repository's README.
-The dataset (`final_dataset.csv`) does not need to be included in the zip, but the group must be ready to present it upon request.
+The dataset (`final_dataset.csv`) does not need to be included in the zip, but the group must be ready to present it upon request. Virtual environment and cache folders (`.venv/`, `__pycache__/`) should also be left out of the zip.
  
 ---
  
