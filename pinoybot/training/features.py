@@ -5,7 +5,7 @@ def extract_features(token, prev_token=None):
     
     # Get the dict of features given the word and the previous.
     return {
-        'is_prev_period': prev_token == {'.', '!', '?'},
+        'is_prev_period': prev_token in {'.', '!', '?'},
 
         'length': len(token),
 
@@ -23,8 +23,10 @@ def extract_features(token, prev_token=None):
 
         'prefix2': lower[:2],
         'prefix3': lower[:3],
+        'prefix4': lower[:4],
         'suffix2': lower[-2:],
         'suffix3': lower[-3:],
+        'suffix4': lower[-4:],
         
         # --- Orthographic Features --- #
         
@@ -52,4 +54,10 @@ def extract_features(token, prev_token=None):
         
         # Internal uppercase after index 0 (e.g., iPhone, YouTube, TikTok, McDo) -> OTH proper nouns 
         'has_internal_cap': len(token) > 1 and any(c.isupper() for c in token[1:]) and not token.isupper(), 
+        
+        # Common English-only ending (requires len > 4 to avoid short words)
+        'has_eng_suffix': len(lower) > 4 and bool(re.search(r'(tion|sion|ment|ness|able|ible|less|ful|ous|ive|ing|ed|ly|est|ism|ist)$', lower)), 
+        
+        # Preceding token is lowercase -> clean signal that a capitalized current token is mid-sentence (OTH)
+        'prev_is_lower': bool(prev_token) and prev_token[0].islower(), 
     } 
