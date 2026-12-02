@@ -43,6 +43,7 @@ def tag_language(tokens: List[str]) -> List[str]:
     prev = None
     for t in tokens:
         features.append(extract_features(t, prev))
+        prev = t
 
     # 3. Use the model to predict the tags for each token
     #    Example: predicted = model.predict(features)
